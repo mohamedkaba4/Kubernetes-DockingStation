@@ -1,6 +1,6 @@
 # Kubernetes Platform (On-Prem)
 
-A self-hosted Kubernetes platform designed and operated across Ubuntu virtual machines on two physical servers. The platform runs containerized applications and shared infrastructure services, with GitOps-based deployments, automated monitoring, persistent storage, and secure external connectivity.
+A self-hosted Kubernetes platform designed and operated across Ubuntu virtual machines on two physical Linux servers. The platform runs containerized applications and shared infrastructure services, with GitOps-based deployments, automated monitoring, persistent storage, and secure external connectivity.
 
 It hosts the Mavencrest e-commerce storefront and admin application alongside an observability stack and an automated incident investigation service.
 
