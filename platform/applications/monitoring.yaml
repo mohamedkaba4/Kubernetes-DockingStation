@@ -46,6 +46,7 @@ spec:
 
         prometheus:
           prometheusSpec:
+            replicas: 0
             retention: 4d
             retentionSize: 3GB
             scrapeInterval: 60s
@@ -69,6 +70,7 @@ spec:
 
         alertmanager:
           alertmanagerSpec:
+            replicas: 0
             alertmanagerConfigSelector:
               matchLabels:
                 app: aiops-investigator
