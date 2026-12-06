@@ -14,7 +14,21 @@ What architecture and technology choices did I make, and why?
 
 What problems did I encounter, and how did I resolve them?
 
-### Issue: [Title]
+### Issue: Containerd could authenticate with GHCR and retrieve image metadata, but actual image layer downloads remained stuck at 0B.
+- - Disabled HTTP/2 in containerd, forcing HTTP/1.1.
+- Identified IPv6 connectivity failures during Ubuntu package downloads.
+- Temporarily disabled IPv6 on worker4's external interfaces and forced APT to use IPv4.
+Result: Worker4 successfully downloaded and started the storefront container.
+
+- ### Issue: The storefront container started but failed its readiness checks because Prisma could not resolve the Supabase database hostname
+- Confirmed worker4 could resolve the hostname, but pods could not.
+- Verified CoreDNS, Flannel configuration, Tailscale connectivity and IP forwarding.
+- Used tcpdump to trace DNS requests and responses.
+- Discovered that the control plane was missing Flannel routes to remote worker pod subnets.
+- DNS requests reached CoreDNS successfully, but responses were incorrectly routed through a different interface instead of flannel.1.
+- Recreated the control plane's Flannel pod, restoring cross-node connectivity.
+
+- ### Issue: [Title]
 - **Problem / Error:** TODO
 - **Root Cause:** TODO
 - **Troubleshooting & Fix:** TODO
