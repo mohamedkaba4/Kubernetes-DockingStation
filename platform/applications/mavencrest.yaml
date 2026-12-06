@@ -7,11 +7,14 @@ spec:
   project: default
 
   source:
-    repoURL: https://github.com/mohamedkaba4/Kubernetes-DockingStation.git
+    repoURL: https://github.com/mohamedkaba4/K8s-Hybrid-Cloud.git
     targetRevision: main
-    path: apps/mavencrest
+    path: gitops/mavencrest
     helm:
       releaseName: mavencrest
+      valueFiles:
+        - values.yaml
+        - values-onprem.yaml
       valueFiles:
         - values.yaml
 
