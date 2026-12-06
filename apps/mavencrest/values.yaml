@@ -2,7 +2,7 @@ storefront:
   enabled: true
   image:
     repository: ghcr.io/mohamedkaba4/mavencrest-storefront
-    tag: "767e0191e13465b40b45937d2012c7865023499e"
+    tag: "d64ef962cf9eea8eff6eccdbabd37f845fa850b3"
     pullSecret: ghcr-pull
   service:
     type: NodePort
