@@ -15,8 +15,6 @@ spec:
       valueFiles:
         - values.yaml
         - values-onprem.yaml
-      valueFiles:
-        - values.yaml
 
   destination:
     server: https://kubernetes.default.svc
