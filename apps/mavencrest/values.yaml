@@ -24,7 +24,7 @@ admin:
   enabled: true
   image:
     repository: ghcr.io/mohamedkaba4/mavencrest-admin
-    tag: "v1"
+    tag: "d64ef962cf9eea8eff6eccdbabd37f845fa850b3"
   imagePullSecret: ghcr-pull
   envSecret: admin-env
   port: 3001
