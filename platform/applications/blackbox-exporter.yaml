@@ -1,0 +1,87 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: blackbox-exporter
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://prometheus-community.github.io/helm-charts
+    chart: prometheus-blackbox-exporter
+    targetRevision: 11.21.3
+    helm:
+      releaseName: blackbox-exporter
+      values: |
+        replicas: 1
+
+        resources:
+          requests:
+            cpu: 25m
+            memory: 32Mi
+          limits:
+            cpu: 200m
+            memory: 128Mi
+
+        config:
+          modules:
+            http_2xx:
+              prober: http
+              timeout: 10s
+              http:
+                preferred_ip_protocol: ip4
+                valid_status_codes: [200]
+
+            served_by_aks:
+              prober: http
+              timeout: 10s
+              http:
+                preferred_ip_protocol: ip4
+                valid_status_codes: [200]
+                fail_if_header_not_matches:
+                  - header: X-Served-By
+                    regexp: "^aks$"
+
+            served_by_onprem:
+              prober: http
+              timeout: 10s
+              http:
+                preferred_ip_protocol: ip4
+                valid_status_codes: [200]
+                fail_if_header_not_matches:
+                  - header: X-Served-By
+                    regexp: "^onprem$"
+
+        serviceMonitor:
+          enabled: true
+          defaults:
+            interval: 30s
+            scrapeTimeout: 15s
+            labels:
+              release: monitoring
+          targets:
+            - name: global
+              url: https://mavencrest.shop
+              module: http_2xx
+            - name: aks
+              url: https://aks.arc.mavencrest.site
+              module: http_2xx
+            - name: onprem
+              url: https://k8.mavencrest.shop
+              module: http_2xx
+            - name: active-aks
+              url: https://mavencrest.shop
+              module: served_by_aks
+            - name: active-onprem
+              url: https://mavencrest.shop
+              module: served_by_onprem
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
