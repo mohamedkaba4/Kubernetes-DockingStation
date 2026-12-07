@@ -46,7 +46,7 @@ spec:
 
         prometheus:
           prometheusSpec:
-            replicas: 0
+            replicas: 1
             retention: 4d
             retentionSize: 3GB
             scrapeInterval: 60s
